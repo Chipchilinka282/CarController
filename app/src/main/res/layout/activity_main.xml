@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#2C3E50"
+    android:padding="16dp">
+
+    <!-- Левая панель - управление -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Заголовок -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CAR CONTROLLER"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="30dp" />
+
+        <!-- Джойстик -->
+        <RelativeLayout
+            android:layout_width="250dp"
+            android:layout_height="250dp"
+            android:background="#34495E"
+            android:gravity="center"
+            android:backgroundTint="#34495E">
+
+            <!-- Центральная кнопка -->
+            <Button
+                android:id="@+id/btnCenter"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:background="#ECF0F1"
+                android:layout_centerInParent="true"
+                android:text="●"
+                android:textSize="24sp"
+                android:textColor="#666666" />
+
+            <!-- Кнопка вперед -->
+            <Button
+                android:id="@+id/btnForward"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:background="#E74C3C"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginTop="10dp"
+                android:text="↑"
+                android:textSize="20sp"
+                android:textColor="#FFFFFF" />
+
+            <!-- Кнопка назад -->
+            <Button
+                android:id="@+id/btnBackward"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:background="#E74C3C"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="10dp"
+                android:text="↓"
+                android:textSize="20sp"
+                android:textColor="#FFFFFF" />
+
+            <!-- Кнопка влево -->
+            <Button
+                android:id="@+id/btnLeft"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:background="#E74C3C"
+                android:layout_centerVertical="true"
+                android:layout_alignParentLeft="true"
+                android:layout_marginLeft="10dp"
+                android:text="←"
+                android:textSize="20sp"
+                android:textColor="#FFFFFF" />
+
+            <!-- Кнопка вправо -->
+            <Button
+                android:id="@+id/btnRight"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:background="#E74C3C"
+                android:layout_centerVertical="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="10dp"
+                android:text="→"
+                android:textSize="20sp"
+                android:textColor="#FFFFFF" />
+
+        </RelativeLayout>
+
+        <!-- Индикатор подключения -->
+        <TextView
+            android:id="@+id/connectionStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="● DISCONNECTED"
+            android:textSize="14sp"
+            android:textColor="#FF4444"
+            android:layout_marginTop="20dp" />
+
+    </LinearLayout>
+
+    <!-- Правая панель - настройки -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="#FFFFFF">
+
+        <!-- Заголовок настроек -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CONTROL PANEL"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Выбор устройства -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bluetooth Device:"
+            android:textSize="14sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="5dp" />
+
+        <Spinner
+            android:id="@+id/deviceSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="#F8F9FA"
+            android:layout_marginBottom="15dp" />
+
+        <!-- Кнопка подключения -->
+        <Button
+            android:id="@+id/connectButton"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:background="#27AE60"
+            android:text="CONNECT"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="25dp" />
+
+        <!-- Статус -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Status: Ready to connect"
+            android:textSize="12sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:layout_marginBottom="25dp" />
+
+        <!-- Дополнительные кнопки -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Additional Controls:"
+            android:textSize="14sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/btnHorn"
+                android:layout_width="0dp"
+                android:layout_height="45dp"
+                android:layout_weight="1"
+                android:background="#3498DB"
+                android:text="HORN"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginEnd="5dp" />
+
+            <Button
+                android:id="@+id/btnLights"
+                android:layout_width="0dp"
+                android:layout_height="45dp"
+                android:layout_weight="1"
+                android:background="#3498DB"
+                android:text="LIGHTS"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginStart="5dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCustom1"
+                android:layout_width="0dp"
+                android:layout_height="45dp"
+                android:layout_weight="1"
+                android:background="#3498DB"
+                android:text="FUNC 1"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginEnd="5dp" />
+
+            <Button
+                android:id="@+id/btnCustom2"
+                android:layout_width="0dp"
+                android:layout_height="45dp"
+                android:layout_weight="1"
+                android:background="#3498DB"
+                android:text="FUNC 2"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginStart="5dp" />
+
+        </LinearLayout>
+
+        <!-- Настройка скорости -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Speed Control:"
+            android:textSize="14sp"
+            android:textColor="#333333"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp" />
+
+        <SeekBar
+            android:id="@+id/speedSeekBar"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:progress="50"
+            android:max="100" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SLOW"
+                android:textSize="10sp"
+                android:textColor="#666666"
+                android:gravity="start" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="FAST"
+                android:textSize="10sp"
+                android:textColor="#666666"
+                android:gravity="end" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
